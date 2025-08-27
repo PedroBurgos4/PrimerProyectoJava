@@ -1,4 +1,4 @@
-package com.utils;
+package com.classBase;
 
 public class Book {
     private String title;
