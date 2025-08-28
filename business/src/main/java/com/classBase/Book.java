@@ -38,7 +38,7 @@ public class Book {
     }
     @Override
     public String toString() {
-        return "Book [title=" + title + ", author=" + author + ", publicationYear=" + publicationYear + ", isbn=" + isbn + "]";
+        return "Libro Titulo: " + title + ", autor: " + author + ", año de publicacion: " + publicationYear + ", isbn: " + isbn + " ";
     }
     public Object getBook() {
         return this;

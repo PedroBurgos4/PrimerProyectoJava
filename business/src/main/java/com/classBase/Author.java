@@ -24,7 +24,7 @@ public class Author {
     }
     @Override
     public String toString() {
-        return "Author [name=" + name + ", lastName=" + lastName + ", biography=" + biography + "]";
+        return "Author nombre: " + name + ", apellido: " + lastName + ", biografia: " + biography + "]";
     }
     public String getName() {
         return name;
