@@ -3,7 +3,7 @@ plugins {
     id 'application'
 }
 application {
-    mainClass = 'com.proyect.App'
+    mainClass = 'com.aplication.App'
 }
 java {
     toolchain {

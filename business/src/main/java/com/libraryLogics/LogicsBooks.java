@@ -248,18 +248,20 @@ public class LogicsBooks implements BooksInterface{
         if (lib.size()>1) {
             System.out.println("Hay mas de un libro con el mismo titulo y autor se debe de ser más especifico");
         }else{
-        LogicsBooks logicsBooks = new LogicsBooks();
-        int indexBook =logicsBooks.findIndexBook(library, title, author);
-        if (indexBook != -1){
-            library.getAuthors().remove(indexBook);
-            System.out.println("----------");
-            System.out.println("El libro "+title+" de "+author+" fue eliminado");
-            library.getBooks().forEach(book -> System.out.println(book.toString()));
-            System.out.println("----------");
+            LogicsBooks logicsBooks = new LogicsBooks();
+            int indexBook =logicsBooks.findIndexBook(library, title, author);
+            if (indexBook != -1){
+                library.getBooks().remove(indexBook);
+                System.out.println("----------");
+                System.out.println("El libro "+title+" de "+author+" fue eliminado");
+                System.out.println("-----La lista de libros es-----");
+                library.getBooks().forEach(book -> System.out.println(book.toString()));
+                System.out.println("----------");
 
-        }else{
-            System.out.println("No se encontro el libro "+ title+" de "+author);
-        }}
+            }else{
+                System.out.println("No se encontro el libro "+ title+" de "+author);
+            }
+        }
     }
     /**
      * Elimina un libro de la biblioteca por su titulo, autor, año de publicación.
@@ -281,18 +283,20 @@ public class LogicsBooks implements BooksInterface{
             System.out.println("Hay mas de un libro con el mismo titulo , autor y año de publicacion se debe de ser más especifico");
 
         }else{
-        LogicsBooks logicsBooks = new LogicsBooks();
-        int indexBook =logicsBooks.findIndexBook(library, title, author, publicationYear);
-        if (indexBook != -1){
-            library.getAuthors().remove(indexBook);
-            System.out.println("----------");
-            System.out.println("El libro "+title+" de "+author+" del año "+publicationYear+" fue eliminado");
-            library.getBooks().forEach(book -> System.out.println(book.toString()));
-            System.out.println("----------");
+            LogicsBooks logicsBooks = new LogicsBooks();
+            int indexBook =logicsBooks.findIndexBook(library, title, author, publicationYear);
+            if (indexBook != -1){
+                library.getBooks().remove(indexBook);
+                System.out.println("----------");
+                System.out.println("El libro "+title+" de "+author+" del año "+publicationYear+" fue eliminado");
+                System.out.println("-----La lista de libros es-----");
+                library.getBooks().forEach(book -> System.out.println(book.toString()));
+                System.out.println("----------");
 
-        }else{
-            System.out.println("No se encontro el libro "+ title+" de "+author+" del año "+publicationYear);
-        }}
+            }else{
+                System.out.println("No se encontro el libro "+ title+" de "+author+" del año "+publicationYear);
+            }
+        }
     }
     /**
      * Elimina un libro de la biblioteca por su titulo, autor, isbn.
@@ -310,23 +314,23 @@ public class LogicsBooks implements BooksInterface{
         List<Book> lib=library.getBooks().stream()
                 .filter(book->book.getTitle().equals(title)&&book.getAuthor().equals(author)&&book.getIsbn().equals(isbn))
                 .toList();
-        System.out.println(lib.size());
-        //Todo verificar paso a paso
-//        if (lib.size()>1) {
-//            System.out.println("Hay mas de un libro con el mismo titulo , autor y isbn se debe de ser más especifico");
-//        }else{
-//        LogicsBooks logicsBooks = new LogicsBooks();
-//        int indexBook =logicsBooks.findIndexBook(library, title, author, isbn);
-//        if (indexBook != -1){
-//            library.getAuthors().remove(indexBook);
-//            System.out.println("----------");
-//            System.out.println("El libro "+title+" de "+author+" del isbn "+isbn+" fue eliminado");
-//            library.getBooks().forEach(book -> System.out.println(book.toString()));
-//            System.out.println("----------");
-//
-//        }else{
-//            System.out.println("No se encontro el libro "+ title+" de "+author+" del isbn "+isbn);
-//        }}
+        if (lib.size()>1) {
+            System.out.println("Hay mas de un libro con el mismo titulo , autor y isbn se debe de ser más especifico");
+        }else{
+            LogicsBooks logicsBooks = new LogicsBooks();
+            int indexBook =logicsBooks.findIndexBook(library, title, author, isbn);
+            if (indexBook != -1){
+                library.getBooks().remove(indexBook);
+                System.out.println("----------");
+                System.out.println("El libro "+title+" de "+author+" del isbn "+isbn+" fue eliminado");
+                System.out.println("-----La lista de libros es-----");
+                library.getBooks().forEach(book -> System.out.println(book.toString()));
+                System.out.println("----------");
+
+            }else{
+                System.out.println("No se encontro el libro "+ title+" de "+author+" del isbn "+isbn);
+            }
+        }
     }
 
     /**

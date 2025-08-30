@@ -1,13 +1,13 @@
-package com.application;
+package com.aplication;
 
 import com.classBase.Author;
 import com.classBase.Book;
 import com.classBase.Library;
 import com.classBase.User;
+import com.libraryLogics.LogicUser;
 import com.libraryLogics.LogicsAuthor;
 import com.libraryLogics.LogicsBooks;
 
-import static com.libraryLogics.LogicsAuthor.deleteAuthor;
 import static com.libraryLogics.LogicsAuthor.updateAuthor;
 
 
@@ -50,16 +50,11 @@ public class App {
 
         //eliminacion de libros
         System.out.println("----Eliminacion de libros------");
-        //LogicsBooks.deleteBook(library, "El principito", "Antoine de Saint-Exupéry",1943);
+        LogicsBooks.deleteBook(library, "El principito", "Antoine de Saint-Exupéry",1943);
         LogicsBooks.deleteBook(library, "El Quijote", "Miguel de Cervantes","09876543241");
-        //LogicsBooks.deleteBook(library, "El principito", "Antoine de Saint-Exupéry",2025);
+        LogicsBooks.deleteBook(library, "El principito", "Antoine de Saint-Exupéry",2025);
 
-
-
-
-
-
-
+        System.out.println("-------------------------------------------------------------");
 
         //creando autores
         System.out.println("----Creando autores------");
@@ -99,6 +94,8 @@ public class App {
         LogicsAuthor.deleteAuthor(library, "Miguel ","de Cervantess");
         LogicsAuthor.deleteAuthor(library, "Antoine de Saint-Exupéry","de Saint-Exupéry");
 
+        System.out.println("-------------------------------------------------------------");
+
 
         //creando usuarios
         System.out.println("----Creando usuarios------");
@@ -106,12 +103,48 @@ public class App {
         System.out.println(user1);
         User user2 = new User("Maria", "mgarcia@hotmail.com", "87654321");
         System.out.println(user2);
+        User user3 = new User("Pepe", "pplopez@aol.com", "Agt425tg");
+        System.out.println(user3);
+        User user4 = new User("Jose", "josemartines@yahoo.com", "pl35cbnm");
+        System.out.println(user4);
+        User user5 = new User("Ana", "josemartines@yahoo.com", "pl35cbnm");
+        System.out.println(user5);
+        User user6 = new User("Jose", "jmartines@yahoo.com", "pl35c48ubnm");
+        System.out.println(user6);
         //agregando usuarios a la libreria
         System.out.println("----Agregando usuarios a la libreria------");
-        library.addUser(user1);
-        library.addUser(user2);
-        System.out.println(library.getUsers());
+        LogicUser.addUser(library,user1);
+        LogicUser.addUser(library,user2);
+        LogicUser.addUser(library,user1);
+        LogicUser.addUser(library,user3);
+        LogicUser.addUser(library,user4);
+        LogicUser.addUser(library,user5);
+        LogicUser.addUser(library,user6);
 
+
+        library.getUsers().stream().forEach(users-> System.out.println(users.toString()));
+        //Busqueda de usuarios
+        System.out.println("----Busqueda de usuarios------------");
+        LogicUser.findUser(library, "Juan", "juanperez@gmail.com");
+        LogicUser.findUser(library, "Maria");
+        LogicUser.findUser(library, "pplopez@aol.com");
+
+        //Eliminacion de usuarios
+        System.out.println("----Eliminacion de usuarios------------");
+        LogicUser.deleteUser(library, "Juan", "juanperez@gmail.com");
+        LogicUser.deleteUser(library, "Maria");
+        LogicUser.deleteUser(library, "pplopez@aol.com");
+        library.getUsers().stream().forEach(users-> System.out.println(users.toString()));
+        //Actualizacion de usuarios
+        LogicUser.addUser(library,user1);
+        LogicUser.addUser(library,user2);
+        LogicUser.addUser(library,user3);
+        LogicUser.addUser(library,user4);
+        System.out.println("----Actualizacion de usuarios------------");
+        LogicUser.updateUser(library, "Juan", "juanperez@gmail.com", "name", "Juan Perez");
+        LogicUser.updateUser(library, "Maria", "mgarcia@hotmail.com", "email", "magarcia@hotmail.com");
+        LogicUser.updateUser(library,  "pplopez@aol.com", "email", "pepe@gmail.com");
+        LogicUser.updateUser(library, "Jose", "password", "pl35cbnmwtr");
 
     }
 }
