@@ -1,9 +1,12 @@
+package com.application
+
 plugins {
     id 'java'
+    id 'java-library'
     id 'application'
 }
 application {
-    mainClass = 'com.aplication.App'
+    mainClass = 'com.application.MainClass'
 }
 java {
     toolchain {
@@ -21,7 +24,7 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation project(':business')
+
 }
 
 test {

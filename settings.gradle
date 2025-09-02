@@ -10,5 +10,5 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = 'PrimerProyectoJava'
-include 'aplication'
-include 'business'
+include 'src'
+
